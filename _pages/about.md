@@ -1,28 +1,28 @@
 ---
-layout: about
+layout: home_v2
 title: about
 permalink: /
-subtitle: <a href='https://sites.google.com/view/hyu-mm/home?authuser=0'> Multimodal AI Lab </a>
 
-profile:
-  align: right
-  image: prof_pic.jpg
-  image_circular: false # crops the image to make it circular
-  more_info: >
-    <p>Hanyang University, FTC 521 Seoul, South Korea</p>
+display_name: Ye-Chan Kim
+eyebrow: M.S./Ph.D. Integrated student · Multimodal AI Lab, Hanyang University
+lead: Multimodal learning in data-constrained settings. Currently a research intern at Naver Cloud.
 
-news: true # includes a list of news items
-education: true # includes a list of papers marked as "selected={true}"
-social: true # includes social icons at the bottom of the page
+photo: prof_pic_v2.jpg
+photo_alt: Ye-Chan Kim presenting the SAIL poster at CVPR 2026
+photo_caption: Hanyang University, FTC 521, Seoul, South Korea
+
+interests:
+  - title: Video Understanding
+    text: Understanding and describing events in videos.
+  - title: Data Issues in Deep Learning
+    text: Effective learning strategies for multimodal tasks under data-constrained conditions.
+  - title: Utilizing Synthetic Data
+    text: Effective methods for utilizing synthetic data in Vision-Language tasks.
+
+footer_phrase: It's okay to be lost, keep moving forward.
 ---
 
 I am an M.S./Ph.D. Integrated student at the Hanyang University Multimodal AI Lab,
 under the supervision of Professor Dong-Jin Kim.
 
 My research focuses on Multimodal AI, specifically Multimodal learning.
-
-1. **Video Understanding**: I am interested in understanding and describing events in videos.
-
-2. **Data Issues in Deep Learning**: I am interested in effective learning strategies for multimodal tasks under data-constrained conditions.
-
-3. **Utilizing Synthetic Data**:  I am interested in effective methods for utilizing synthetic data in Vision-Language tasks.

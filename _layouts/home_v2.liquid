@@ -1,0 +1,346 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.display_name }}</title>
+<meta name="description" content="{{ page.lead | strip_html | escape }}">
+<meta name="author" content="{{ page.display_name }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:title" content="{{ page.display_name }}">
+<meta property="og:description" content="{{ page.lead | strip_html | escape }}">
+<meta property="og:image" content="{{ page.photo | prepend: '/assets/img/' | absolute_url }}">
+<link rel="icon" type="image/svg+xml" href="{{ '/assets/img/emblem.svg' | relative_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --tint:#267fb6;              /* emblem blue: interactive only */
+  --tint-fill:light-dark(rgb(38 127 182 / .12),rgb(80 165 215 / .2));
+  --tint-ink:light-dark(#1f6fa0,#7cc3ec);
+  --water:#0088bb;
+  --sky:rgb(119 187 221 / .55);--pink:rgb(255 136 153 / .55);--leaf:rgb(119 221 119 / .55);--gold:rgb(255 221 136 / .7);--dusk:rgb(119 119 170 / .5);
+  --bg:light-dark(#ffffff,#000000);
+  --group:light-dark(#f5f5f7,#1c1c1e);
+  --cell:light-dark(#ffffff,#2c2c2e);
+  --label:light-dark(#1d1d1f,#f5f5f7);
+  --label2:light-dark(rgb(60 60 67 / .72),rgb(235 235 245 / .68));
+  --label3:light-dark(rgb(60 60 67 / .5),rgb(235 235 245 / .45));
+  --sep:light-dark(rgb(60 60 67 / .16),rgb(84 84 88 / .6));
+  --interest:light-dark(rgb(22 118 160 / .13),rgb(40 150 200 / .22));
+  --r:18px;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:88px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--label);font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo",Inter,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--tint-ink);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--tint);outline-offset:2px;border-radius:8px}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+h1,h2{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Apple SD Gothic Neo",Inter,sans-serif;letter-spacing:-.022em;margin:0}
+h2{font-size:clamp(30px,3.6vw,40px);font-weight:700;line-height:1.1;margin-bottom:20px}
+.sub{font-size:15px;color:var(--label2);margin:-12px 0 20px}
+
+/* glass navigation: controls float above content */
+.navbar{position:sticky;top:12px;z-index:10;display:flex;justify-content:center;padding:0 16px;margin-top:12px}
+.navbar nav{display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:light-dark(rgb(255 255 255 / .72),rgb(44 44 46 / .72));backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);box-shadow:0 0 0 .5px var(--sep),0 8px 30px rgb(0 0 0 / .08);max-width:100%;overflow-x:auto}
+.navbar a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;color:var(--label);font-size:15px;font-weight:500;white-space:nowrap;text-decoration:none}
+.navbar a:hover{background:var(--group)}
+.navbar a:active{transform:scale(.97)}
+.navbar .me{font-weight:600;padding-left:8px}
+.navbar .me svg{width:28px;height:28px;flex:none}
+
+/* hero */
+.hero{padding-top:clamp(28px,4vw,48px);padding-bottom:clamp(28px,4vw,48px)}
+.hero .wrap{display:block}
+.hero .eyebrow{font-size:15px;color:var(--label2);margin:0 0 6px}
+.hero h1{font-size:clamp(38px,5vw,56px);font-weight:700;line-height:1.05;margin-bottom:12px}
+.hero p.lead{font-size:19px;color:var(--label2);margin:0 0 22px;max-width:34em}
+.hero h1{display:flex;align-items:center;gap:.28em}
+.hero h1 .emblem{width:.9em;height:.9em;flex:none}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;font-size:15px;font-weight:600;text-decoration:none;transition:transform .12s,filter .12s}
+.btn:hover{text-decoration:none;filter:brightness(.96)}
+.btn:active{transform:scale(.96)}
+.btn.filled{background:var(--tint);color:#fff}
+.btn.tinted{background:var(--tint-fill);color:var(--tint-ink)}
+.btn.plain{color:var(--tint-ink);padding:0 10px}
+
+/* grouped lists */
+.group{background:var(--group);border-radius:var(--r);overflow:hidden}
+.list{list-style:none;margin:0;padding:0}
+.list > li{position:relative;padding:14px 18px;background:var(--cell)}
+.list > li + li::before{content:"";position:absolute;top:0;left:18px;right:0;border-top:.5px solid var(--sep)}
+.inset{border-radius:var(--r);overflow:hidden;box-shadow:0 0 0 .5px var(--sep)}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.about p{margin:0 0 14px;max-width:60ch}
+.photo{margin:0}
+.photo img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
+.photo figcaption{font-size:13px;color:var(--label3);margin-top:8px}
+.interests{display:grid;gap:10px;margin-top:22px;padding:0;list-style:none}
+.interests li{padding:14px 18px;border-radius:14px;background:var(--interest)}
+.interests b{display:block;font-weight:600}
+.interests span{font-size:15px;color:var(--label2)}
+
+/* news */
+.news{background:var(--group)}
+.news .list > li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:14px;align-items:baseline}
+.news .dot{width:10px;height:10px;border-radius:50%;background:var(--c);align-self:center}
+.news .text{margin:0}
+.news .hi .text{font-weight:600}
+.news time{font-size:15px;color:var(--label2);white-space:nowrap}
+.disclose{display:flex;width:100%;align-items:center;justify-content:space-between;min-height:48px;padding:0 18px;border:0;border-top:.5px solid var(--sep);background:var(--cell);color:var(--tint-ink);font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.disclose:active{background:var(--group)}
+.disclose svg{transition:transform .2s}
+.disclose[aria-expanded=true] svg{transform:rotate(90deg)}
+
+/* segmented control */
+.seg{display:inline-flex;padding:3px;border-radius:12px;background:light-dark(rgb(118 118 128 / .12),rgb(118 118 128 / .24));margin-bottom:22px}
+.seg button{min-height:40px;min-width:76px;padding:0 16px;border:0;border-radius:9px;background:transparent;color:var(--label);font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--cell);font-weight:600;box-shadow:0 3px 8px rgb(0 0 0 / .12),0 0 0 .5px rgb(0 0 0 / .04)}
+
+/* publications */
+.pubs{display:grid;gap:14px}
+.pub{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;padding:18px;border-radius:var(--r);background:var(--group)}
+.pub .abbr{display:inline-block;margin-bottom:8px;padding:3px 12px;border-radius:999px;background:var(--c);color:var(--label);font-size:13px;font-weight:600}
+.pub img{width:100%;aspect-ratio:16/10;object-fit:contain;background:#fff;border-radius:12px;box-shadow:0 0 0 .5px var(--sep)}
+.pub h3{font-size:17px;font-weight:600;line-height:1.35;margin:0 0 6px}
+.pub .au{font-size:15px;color:var(--label2);margin:0 0 2px}
+.pub .au strong{color:var(--label);font-weight:600}
+.pub .venue{font-size:15px;color:var(--label2);margin:0 0 12px}
+.pub .actions{gap:8px}
+.pub .btn{min-height:36px;padding:0 14px;font-size:14px;position:relative}
+.pub .btn::after{content:"";position:absolute;inset:-4px}
+
+/* cv */
+.cvgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.cvhead{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--label2);margin:0 0 8px 18px}
+.cvhead i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.cvgrid .list > li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}
+.cvgrid b{font-weight:600;line-height:1.35}
+.cvgrid .meta{grid-column:1;font-size:15px;color:var(--label2)}
+.cvgrid .when{grid-column:2;grid-row:1;font-size:15px;color:var(--label2);white-space:nowrap}
+.cvfoot{margin-top:24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cvfoot span{font-size:15px;color:var(--label2)}
+
+footer{padding:40px 16px 48px;text-align:center;border-top:.5px solid var(--sep)}
+footer .phrase{font-family:"Kaushan Script","Brush Script MT",cursive;color:var(--water);font-size:clamp(16px,1.7vw,19px);transform:rotate(-3deg);display:inline-block;margin:0 0 10px}
+footer p{margin:4px 0;font-size:13px;color:var(--label3)}
+.note{font-size:13px;color:var(--label3);margin:16px 0 0}
+
+@media (max-width:760px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+ .about .wrap,.cvgrid{grid-template-columns:minmax(0,1fr)}
+  .pub{grid-template-columns:minmax(0,1fr)}
+  .pub .thumb{max-width:340px}
+  .news .list > li{grid-template-columns:12px minmax(0,1fr)}
+  .news time{grid-column:2}
+  .navbar .me span{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.disclose svg{transition:none}}
+
+/* site additions */
+#pubs ol.bibliography{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:14px}
+#pubs h2.bibliography{font-size:22px;font-weight:700;color:var(--label2);margin:28px 0 12px}
+#pubs h2.bibliography:first-child{margin-top:0}
+#pubs [hidden]{display:none}
+.news .text p{margin:0;display:inline}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="emblem" viewBox="0 0 150.88878 150.88878">
+    <g transform="translate(-29.06602,-52.222272)">
+      <g fill="#267fb6">
+        <path d="m 118.49319,52.222337 c -7.08884,-0.02187 -10.59996,5.556401 -12.79195,9.73817 7.12852,1.321194 14.25705,2.642385 21.38553,3.963572 -0.54025,-4.574593 -1.87108,-11.421204 -8.59358,-13.701742 z"/>
+        <circle cx="126.02577" cy="106.48335" r="66.145828" transform="rotate(10.5)"/>
+        <path d="m 179.95473,141.64944 c 0.0219,-7.08885 -5.55639,-10.59996 -9.73816,-12.79195 -1.32119,7.12852 -2.64239,14.25705 -3.96357,21.38553 4.5746,-0.54025 11.4212,-1.87108 13.70173,-8.59358 z"/>
+        <path d="m 90.52764,203.11099 c 7.088858,0.0219 10.59997,-5.5564 12.79196,-9.73817 -7.128526,-1.32118 -14.257045,-2.64238 -21.385542,-3.96357 0.540254,4.5746 1.871091,11.4212 8.593582,13.70174 z"/>
+        <path d="m 29.066085,113.6839 c -0.02188,7.08885 5.556405,10.59996 9.738172,12.79195 1.321192,-7.12852 2.642386,-14.25705 3.963573,-21.38553 -4.574594,0.54025 -11.42121,1.87108 -13.701745,8.59358 z"/>
+      </g>
+      <g fill="#ffffff">
+        <circle cx="126.02577" cy="106.48335" r="62.177074" transform="rotate(10.5)"/>
+        <path d="m 123.40479,69.278003 -15.60917,-2.892989 c 2.50618,-6.262739 7.37281,-10.742549 9.97433,-10.260383 2.60153,0.482163 5.53949,6.408469 5.63484,13.153372 z"/>
+        <path d="M 46.121751,108.7723 43.2325,124.38215 c -6.231021,-2.58402 -10.778679,-7.37968 -10.264122,-9.97501 0.514554,-2.59531 6.407816,-5.62356 13.153394,-5.63484 z"/>
+        <path d="m 162.89907,146.56104 2.89299,-15.60917 c 6.21743,2.61655 10.73998,7.4359 10.21187,10.02852 -0.43369,2.54733 -6.35995,5.4853 -13.10486,5.58065 z"/>
+        <path d="m 85.616028,186.0553 15.609192,2.89303 c -2.506201,6.26272 -7.372824,10.74252 -9.974361,10.26036 -2.601524,-0.48217 -5.539485,-6.40849 -5.634831,-13.15339 z"/>
+      </g>
+      <circle fill="#267fb6" cx="126.02577" cy="106.48335" r="55.562496" transform="rotate(10.5)"/>
+      <circle fill="#ffffff" cx="126.02577" cy="106.48335" r="47.625" transform="rotate(10.5)"/>
+      <path fill="#267fb6" d="m 116.32346,63.929217 -21.204451,41.815163 -11.802231,-8.914651 4.092999,14.213061 -46.636812,4.81084 41.815164,21.20444 -8.914649,11.80224 14.213057,-4.09299 4.810845,46.63679 21.204438,-41.81515 11.80224,8.91463 -4.09299,-14.21305 46.63679,-4.81083 -41.81515,-21.20445 8.91463,-11.80224 -13.97196,2.79224 z"/>
+      <path fill="#ffffff" d="m 114.39479,74.335331 -19.42151,39.454729 9.53714,13.87661 -52.030577,-9.64329 38.153951,19.18043 13.876626,-9.53714 -9.643296,52.03057 19.180436,-38.15396 -9.53714,-13.87661 52.03057,9.64329 -38.15396,-19.18043 -13.87661,9.53714 z"/>
+    </g>
+  </symbol>
+</svg>
+
+<div class="navbar">
+  <nav aria-label="Main">
+    <a class="me" href="#top"><svg aria-hidden="true"><use href="#emblem" width="28" height="28"/></svg><span>{{ page.display_name }}</span></a>
+    <a href="#about">About</a>
+    <a href="#news">News</a>
+    <a href="#publications">Publications</a>
+    <a href="#cv">CV</a>
+  </nav>
+</div>
+
+{%- assign cv_pdf = '/assets/pdf/Ye-Chan_Kim_CV.pdf' | relative_url -%}
+<header class="band hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">{{ page.eyebrow }}</p>
+    <h1><svg class="emblem" viewBox="0 0 150.88878 150.88878" aria-hidden="true"><use href="#emblem"/></svg>{{ page.display_name }}</h1>
+    <p class="lead">{{ page.lead }}</p>
+    <div class="actions">
+      <a class="btn filled" href="{{ cv_pdf }}">Download CV</a>
+      {%- if site.scholar_userid %}<a class="btn tinted" href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">Google Scholar</a>{% endif -%}
+      {%- if site.github_username %}<a class="btn tinted" href="https://github.com/{{ site.github_username }}">GitHub</a>{% endif -%}
+      {%- if site.linkedin_username %}<a class="btn tinted" href="https://www.linkedin.com/in/{{ site.linkedin_username }}">LinkedIn</a>{% endif -%}
+      {%- if site.email %}<a class="btn plain" href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif -%}
+    </div>
+  </div>
+</header>
+
+<section class="band about" id="about">
+  <div class="wrap">
+    <div>
+      <h2>About</h2>
+      {{ content }}
+      <ul class="interests">
+        {%- for it in page.interests %}
+        <li><b>{{ it.title }}</b><span>{{ it.text }}</span></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    <figure class="photo">
+      <img src="{{ page.photo | prepend: '/assets/img/' | relative_url }}" alt="{{ page.photo_alt }}" width="960" height="720">
+      <figcaption>{{ page.photo_caption }}</figcaption>
+    </figure>
+  </div>
+</section>
+
+{%- assign news = site.news | sort: 'date' | reverse -%}
+{%- assign news_size = news | size -%}
+{%- assign dots = 'var(--sky),var(--pink),var(--leaf),var(--gold),var(--dusk)' | split: ',' -%}
+<section class="band news" id="news">
+  <div class="wrap">
+    <h2>News</h2>
+    <div class="inset">
+      <ul class="list" id="newslist">
+        {%- for item in news %}
+        {%- assign k = forloop.index0 | modulo: 5 %}
+        <li class="{% if forloop.index0 < 6 %}hi{% endif %}"{% if forloop.index0 >= 6 %} hidden{% endif %}><i class="dot" style="--c:{{ dots[k] }}"></i><div class="text">{% if item.inline %}{{ item.content | remove: '<p>' | remove: '</p>' | emojify }}{% else %}<a href="{{ item.url | relative_url }}">{{ item.title }}</a>{% endif %}</div><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %-d, %Y' }}</time></li>
+        {%- endfor %}
+      </ul>
+      {%- if news_size > 6 %}
+      <button class="disclose" id="more" type="button" aria-expanded="false" aria-controls="newslist" data-all="Show all {{ news_size }}"><span>Show all {{ news_size }}</span><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      {%- endif %}
+    </div>
+  </div>
+</section>
+
+<section class="band" id="publications">
+  <div class="wrap">
+    <h2>Publications</h2>
+    <div class="seg" role="group" aria-label="Filter by year" id="seg">
+      <button type="button" data-y="all" aria-pressed="true">All</button>
+      {%- assign years = site.data.resume.publications | map: 'releaseDate' | uniq %}
+      {%- for y in years %}
+      <button type="button" data-y="{{ y }}" aria-pressed="false">{{ y }}</button>
+      {%- endfor %}
+    </div>
+    <div class="pubs" id="pubs">
+      {% bibliography -T bib_v2 %}
+    </div>
+  </div>
+</section>
+
+{%- assign r = site.data.resume -%}
+<section class="band" id="cv" style="background:var(--group)">
+  <div class="wrap">
+    <h2>CV</h2>
+    <div class="cvgrid">
+      <div>
+        <p class="cvhead"><i style="--c:var(--sky)"></i>Education</p>
+        <div class="inset"><ul class="list">
+          {%- for e in r.education %}
+          <li><b>{{ e.studyType }}, {{ e.area }}</b><span class="when">{{ e.startDate | date: '%Y' }} – {% if e.endDate %}{{ e.endDate | date: '%Y' }}{% endif %}</span><span class="meta">{{ e.institution | split: ',' | first }}{% for c in e.courses %} · {{ c }}{% endfor %}</span></li>
+          {%- endfor %}
+        </ul></div>
+      </div>
+      <div>
+        <p class="cvhead"><i style="--c:var(--pink)"></i>Experience</p>
+        <div class="inset"><ul class="list">
+          {%- for w in r.work %}
+          {%- capture meta -%}{% if w.displayMeta %}{{ w.displayMeta }}{% else %}{{ w.name }}{% if w.summary != '' %} · {{ w.summary }}{% endif %}{% endif %}{%- endcapture -%}
+          <li><b>{% if w.displayTitle %}{{ w.displayTitle }}{% else %}{{ w.position }}{% endif %}</b><span class="when">{{ w.startDate | date: '%b %Y' }} –{% if w.endDate %} {{ w.endDate | date: '%b %Y' }}{% endif %}</span><span class="meta">{{ meta }}{% for hl in w.highlights %}<br>{{ hl }}{% endfor %}</span></li>
+          {%- endfor %}
+        </ul></div>
+      </div>
+      <div>
+        <p class="cvhead"><i style="--c:var(--gold)"></i>Awards &amp; honors</p>
+        <div class="inset"><ul class="list">
+          {%- for a in r.awards %}
+          <li><b>{{ a.title }}</b><span class="when">{{ a.date | append: '-01' | date: '%b %Y' }}</span><span class="meta">{{ a.awarder }}{% if a.summary != '' %} · {{ a.summary }}{% endif %}</span></li>
+          {%- endfor %}
+        </ul></div>
+      </div>
+      <div>
+        <p class="cvhead"><i style="--c:var(--leaf)"></i>Service &amp; open source</p>
+        <div class="inset"><ul class="list">
+          {%- for v in r.volunteer %}
+          <li><b>{% if v.url %}<a href="{{ v.url }}">{{ v.organization }}</a>{% else %}{{ v.organization }}{% endif %}</b><span class="when">{{ v.startDate | date: '%b %Y' }}</span><span class="meta">{{ v.position }}{% for hl in v.highlights %}<br>{{ hl }}{% endfor %}</span></li>
+          {%- endfor %}
+          {%- for p in r.projects %}
+          <li><b>{{ p.name }}</b><span class="when">{{ p.startDate | date: '%b %Y' }} –</span><span class="meta">{{ p.summary }}</span></li>
+          {%- endfor %}
+          <li><b>Skills</b><span class="when"></span><span class="meta">{% for s in r.skills %}{{ s.keywords | join: ', ' }}{% unless forloop.last %} · {% endunless %}{% endfor %}</span></li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="cvfoot">
+      <a class="btn filled" href="{{ cv_pdf }}">Download CV (PDF)</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="phrase">{{ page.footer_phrase }}</p>
+  <p>© {{ 'now' | date: '%Y' }} {{ page.display_name }} · Multimodal AI Lab, Hanyang University</p>
+</footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const more = $('more');
+  if (more) {
+    let all = false;
+    more.addEventListener('click', () => {
+      all = !all;
+      $('newslist').querySelectorAll('li').forEach((li, i) => { if (i >= 6) li.hidden = !all; });
+      more.firstElementChild.textContent = all ? 'Show fewer' : more.dataset.all;
+      more.setAttribute('aria-expanded', all);
+    });
+  }
+  const seg = $('seg'), pubs = $('pubs');
+  seg.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const y = b.dataset.y;
+    for (const x of seg.children) x.setAttribute('aria-pressed', x === b);
+    pubs.querySelectorAll('h2.bibliography').forEach(h => {
+      const show = y === 'all' || h.textContent.trim() === y;
+      h.hidden = !show;
+      const list = h.nextElementSibling;
+      if (list) list.hidden = !show;
+    });
+  });
+}
+</script>
+</body>
+</html>

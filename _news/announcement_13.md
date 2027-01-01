@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Selected as a Finalist in Qualcomm Innovation Fellowship Korea 2026! 🥳
+Selected as a Finalist in Qualcomm Innovation Fellowship Korea 2026!

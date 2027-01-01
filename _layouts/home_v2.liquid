@@ -295,6 +295,14 @@ footer p{margin:4px 0;font-size:13px;color:var(--label3)}
           </ul></div>
         </div>
         <div>
+          <p class="cvhead"><i style="--c:var(--dusk)"></i>Projects</p>
+          <div class="inset"><ul class="list">
+            {%- for p in r.projects %}
+            <li><b>{{ p.name }}</b><span class="when">{{ p.startDate | date: '%b %Y' }} –{% if p.endDate %} {{ p.endDate | date: '%b %Y' }}{% endif %}</span><span class="meta">{{ p.summary }}{% for hl in p.highlights %}<br>{{ hl }}{% endfor %}</span></li>
+            {%- endfor %}
+          </ul></div>
+        </div>
+        <div>
           <p class="cvhead"><i style="--c:var(--sky)"></i>Skills</p>
           <div class="inset"><ul class="list">
             {%- for s in r.skills %}
@@ -309,14 +317,6 @@ footer p{margin:4px 0;font-size:13px;color:var(--label3)}
           <div class="inset"><ul class="list">
             {%- for a in r.awards %}
             <li><b>{{ a.title }}</b><span class="when">{{ a.date | append: '-01' | date: '%b %Y' }}</span><span class="meta">{{ a.awarder }}{% if a.summary != '' %}<br>{{ a.summary | replace: ' / ', '<br>' }}{% endif %}</span></li>
-            {%- endfor %}
-          </ul></div>
-        </div>
-        <div>
-          <p class="cvhead"><i style="--c:var(--dusk)"></i>Projects</p>
-          <div class="inset"><ul class="list">
-            {%- for p in r.projects %}
-            <li><b>{{ p.name }}</b><span class="when">{{ p.startDate | date: '%b %Y' }} –{% if p.endDate %} {{ p.endDate | date: '%b %Y' }}{% endif %}</span><span class="meta">{{ p.summary }}{% for hl in p.highlights %}<br>{{ hl }}{% endfor %}</span></li>
             {%- endfor %}
           </ul></div>
         </div>

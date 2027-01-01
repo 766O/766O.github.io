@@ -5,7 +5,7 @@ permalink: /
 
 display_name: Ye-Chan Kim
 eyebrow: M.S./Ph.D. Integrated student · Multimodal AI Lab, Hanyang University
-lead: Multimodal learning in data-constrained settings. Currently a research intern at Naver Cloud.
+lead: "Multimodal learning in data-constrained settings.<br> Currently a research intern at Naver Cloud."
 
 photo: prof_pic_v2.jpg
 photo_alt: Ye-Chan Kim presenting the SAIL poster at CVPR 2026

@@ -280,7 +280,7 @@ footer p{margin:4px 0;font-size:13px;color:var(--label3)}
         <div class="inset"><ul class="list">
           {%- for w in r.work %}
           {%- capture meta -%}{% if w.displayMeta %}{{ w.displayMeta }}{% else %}{{ w.name }}{% if w.summary != '' %} · {{ w.summary }}{% endif %}{% endif %}{%- endcapture -%}
-          <li><b>{% if w.displayTitle %}{{ w.displayTitle }}{% else %}{{ w.position }}{% endif %}</b><span class="when">{{ w.startDate | date: '%b %Y' }} –{% if w.endDate %} {{ w.endDate | date: '%b %Y' }}{% endif %}</span><span class="meta">{{ meta }}{% for hl in w.highlights %}<br>{{ hl }}{% endfor %}</span></li>
+          <li><b>{% if w.displayTitle %}{{ w.displayTitle }}{% else %}{{ w.position }}{% endif %}</b><span class="when">{{ w.startDate | date: '%b %Y' }} –{% if w.endDate %} {{ w.endDate | date: '%b %Y' }}{% endif %}</span><span class="meta">{{ meta }}</span></li>
           {%- endfor %}
         </ul></div>
       </div>
@@ -288,7 +288,7 @@ footer p{margin:4px 0;font-size:13px;color:var(--label3)}
         <p class="cvhead"><i style="--c:var(--gold)"></i>Awards &amp; honors</p>
         <div class="inset"><ul class="list">
           {%- for a in r.awards %}
-          <li><b>{{ a.title }}</b><span class="when">{{ a.date | append: '-01' | date: '%b %Y' }}</span><span class="meta">{{ a.awarder }}{% if a.summary != '' %} · {{ a.summary }}{% endif %}</span></li>
+          <li><b>{{ a.title }}</b><span class="when">{{ a.date | append: '-01' | date: '%b %Y' }}</span><span class="meta">{{ a.awarder }}{% if a.summary != '' %}<br>{{ a.summary | replace: ' / ', '<br>' }}{% endif %}</span></li>
           {%- endfor %}
         </ul></div>
       </div>
@@ -296,7 +296,7 @@ footer p{margin:4px 0;font-size:13px;color:var(--label3)}
         <p class="cvhead"><i style="--c:var(--leaf)"></i>Service &amp; open source</p>
         <div class="inset"><ul class="list">
           {%- for v in r.volunteer %}
-          <li><b>{% if v.url %}<a href="{{ v.url }}">{{ v.organization }}</a>{% else %}{{ v.organization }}{% endif %}</b><span class="when">{{ v.startDate | date: '%b %Y' }}</span><span class="meta">{{ v.position }}{% for hl in v.highlights %}<br>{{ hl }}{% endfor %}</span></li>
+          <li><b>{% if v.url %}<a href="{{ v.url }}">{{ v.organization }}</a>{% else %}{{ v.organization }}{% endif %}</b><span class="when">{{ v.startDate | date: '%b %Y' }}</span><span class="meta">{{ v.position }}</span></li>
           {%- endfor %}
         </ul></div>
       </div>

@@ -40,7 +40,8 @@
       "highlights": [
         "Proposed weakly-supervised learning frameworks for Dense Video Captioning (DVC) to achieve robust temporal understanding in data-constrained environments.",
         "Investigated data-efficient multimodal strategies, leveraging synthetic image-driven approaches for zero-shot domain adaptation and dataset refinement in vision-language tasks."
-      ]
+      ],
+      "displayMeta": "Multimodal AI Lab · Advisor: Dong-Jin Kim"
     },
     {
       "name": "Multimodal AI Lab",
@@ -70,7 +71,6 @@
       "startDate": "2025-03-02",
       "score": "10",
       "courses": [
-        "Supervision : Dong-Jin Kim",
         "GPA : 4.32/4.5"
       ]
     },

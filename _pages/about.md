@@ -22,7 +22,7 @@ interests:
 footer_phrase: It's okay to be lost, keep moving forward.
 ---
 
-I am an M.S./Ph.D. Integrated student at the Hanyang University Multimodal AI Lab,
-under the supervision of Professor Dong-Jin Kim.
+I am an M.S./Ph.D. Integrated student at the [Hanyang University Multimodal AI Lab](https://sites.google.com/view/hyu-mm?pli=1&authuser=0),
+under the supervision of [Professor Dong-Jin Kim](https://sites.google.com/site/djkimcv).
 
 My research focuses on Multimodal AI, specifically Multimodal learning.

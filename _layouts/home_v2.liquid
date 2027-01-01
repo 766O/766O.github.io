@@ -296,7 +296,7 @@ footer p{margin:4px 0;font-size:13px;color:var(--label3)}
         <p class="cvhead"><i style="--c:var(--leaf)"></i>Service &amp; open source</p>
         <div class="inset"><ul class="list">
           {%- for v in r.volunteer %}
-          <li><b>{% if v.url %}<a href="{{ v.url }}">{{ v.organization }}</a>{% else %}{{ v.organization }}{% endif %}</b><span class="when">{{ v.startDate | date: '%b %Y' }}</span><span class="meta">{{ v.position }}</span></li>
+          <li><b>{% if v.url %}<a href="{{ v.url }}">{{ v.organization }}</a>{% else %}{{ v.organization }}{% endif %}</b><span class="when">{{ v.startDate | date: '%b %Y' }}</span><span class="meta">{{ v.position | replace: ' (', '<br>(' }}</span></li>
           {%- endfor %}
         </ul></div>
       </div>
